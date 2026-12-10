@@ -3,7 +3,7 @@
 =================================================================== -->
 <a name="top"></a>
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:0f4c81,100:06b6d4&height=230&section=header&text=Mukthar%20Basha%20Shaik&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Full%20Stack%20Engineer%20%E2%80%A2%20Java%20%26%20Spring%20Boot%20%E2%80%A2%20React%20%26%20AI%20Systems&descAlignY=58&descAlign=50&animation=fadeIn" alt="Mukthar Basha Shaik Banner" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:0f4c81,100:06b6d4&height=230&section=header&text=Mukthar%20Basha%20Shaik&fontSize=46&fontColor=ffffff&fontAlignY=38&desc=Full%20Stack%20Engineer%20%E2%80%A2%20Spring%20Boot%20%E2%80%A2%20React%20%E2%80%A2%20AI%20Systems&descAlignY=58&descAlign=50&animation=fadeIn" alt="Mukthar Basha Shaik Banner" width="100%" />
 
   <a href="https://github.com/ShaikMuktharBasha">
     <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=700&lines=Building+resilient+backends+with+Java+%26+Spring+Boot;Crafting+interactive+frontends+with+React+%26+TypeScript;Engineering+RAG+pipelines+%26+developer+intelligence+tools;Automating+delivery+with+Docker+%26+CI%2FCD+workflows" alt="Engineering Focus Typing Banner" />
