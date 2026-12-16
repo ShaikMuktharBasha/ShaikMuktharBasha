@@ -5,8 +5,8 @@ import subsetFont from 'subset-font';
 import * as icons from 'simple-icons';
 
 export const themes = {
-  light: { bg:'#FBF3EC', border:'#EAD3CC', ink:'#1E0B0C', muted:'#7A5E5A', q:['#F1E2DD','#F7C6BF','#F08A80','#E1141A','#9A0B10'], portrait:['#F8D5CB','#F5B6AA','#EF998D','#DE736C','#C84845','#99292D','#61191D'] },
-  dark: { bg:'#140A0B', border:'#2E1A1C', ink:'#FBF3EC', muted:'#A98F8B', q:['#24100F','#5A0D12','#9A1218','#E1141A','#FF5A5E'], portrait:['#69232A','#963438','#CA474B','#F36969','#FD9189','#FFB4A8','#FFD4C8'] }
+  light: { bg:'#FBF3EC', border:'#EAD3CC', ink:'#1E0B0C', muted:'#7A5E5A', q:['#F1E2DD','#F7C6BF','#F08A80','#E1141A','#9A0B10'], portrait:['#291C20','#503233','#815248','#AE7161','#D1977D','#ECBA9C','#FAD9BF'] },
+  dark: { bg:'#140A0B', border:'#2E1A1C', ink:'#FBF3EC', muted:'#A98F8B', q:['#24100F','#5A0D12','#9A1218','#E1141A','#FF5A5E'], portrait:['#39282C','#624144','#946051','#BD816D','#DCA389','#EFC0A1','#F9DCC2'] }
 };
 export const esc = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const font = await readFile(new URL('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2',import.meta.url));
@@ -70,5 +70,23 @@ export function pixelName(name,p) {
 export async function portrait(photo) {
   let image=sharp(fileURLToPath(new URL(photo.file,import.meta.url))).rotate();
   if(photo.crop) image=image.extract(photo.crop);
-  return image.resize(40,40,{fit:'cover',position:'attention'}).flatten({background:'#fff'}).greyscale().raw().toBuffer();
+  const rgb=await image.resize(40,40,{fit:'cover',position:'attention'}).flatten({background:'#fff'}).toColourspace('srgb').raw().toBuffer();
+  const shades=new Int8Array(1600), backdrop=new Uint8Array(1600), edges=[];
+  for(let i=0;i<shades.length;i++) {
+    const [r,g,b]=rgb.subarray(i*3,i*3+3);
+    const light=.2126*r+.7152*g+.0722*b;
+    shades[i]=[42,75,108,143,174,207].filter(cut=>light>=cut).length;
+    backdrop[i]=light>135 && Math.max(r,g,b)-Math.min(r,g,b)<18;
+    if(i<40 || i%40===0 || i%40===39) edges.push(i);
+  }
+  // Only clear neutral areas connected to the backdrop; keep facial highlights.
+  for(const i of edges) {
+    if(!backdrop[i] || shades[i]===-1) continue;
+    shades[i]=-1;
+    if(i%40) edges.push(i-1);
+    if(i%40<39) edges.push(i+1);
+    if(i>=40) edges.push(i-40);
+    if(i<1560) edges.push(i+40);
+  }
+  return shades;
 }

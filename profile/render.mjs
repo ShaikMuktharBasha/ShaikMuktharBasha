@@ -35,9 +35,9 @@ for (const [mode,p] of Object.entries(themes)) {
 
   let b=rect(30,30,340,360,p.q[0],8);
   for(let y=0;y<40;y++) for(let x=0;x<40;x++) {
-    const value=photo[y*40+x];
-    const color=value>231?p.bg:p.portrait[Math.min(6,Math.floor((231-value)/33))];
-    b+=rect(42+x*7.9,44+y*7.9,6.8,6.8,color,1.4,motion((x+y)*11));
+    const shade=photo[y*40+x];
+    const color=shade<0?p.bg:p.portrait[shade];
+    b+=rect(42+x*7.9,44+y*7.9,7.55,7.55,color,.75,motion((x+y)*11));
   }
   b+=t(44,382,'@'+config.username,15,p.muted)+t(405,76,config.fullName.toUpperCase(),20,p.muted)
     +pixelName(config.name,p)+rule(405,299,827)+t(405,347,config.role,32)
