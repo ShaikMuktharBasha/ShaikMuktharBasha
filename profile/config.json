@@ -1,0 +1,27 @@
+{
+  "username": "ShaikMuktharBasha",
+  "name": "Mukthar",
+  "fullName": "Mukthar Basha Shaik",
+  "role": "Full Stack Software Engineer",
+  "location": "India",
+  "photo": { "file": "avatar.jpg", "crop": { "left": 148, "top": 167, "width": 128, "height": 128 } },
+  "about": [
+    { "date": "2026-12-16", "message": "build: render my profile in squares" },
+    { "date": "2026-12-10", "message": "work: update the employee handbook RAG project" },
+    { "date": "2026-11-24", "message": "feat: start mapping repositories with Code Archaeologist" },
+    { "date": "2025-02-10", "message": "init: join GitHub" }
+  ],
+  "stack": ["Java", "Spring Boot", "React", "TypeScript", "Python", "Node.js", "PostgreSQL", "Docker", "JavaScript", "Redux", "Tailwind CSS", "Express", "MySQL", "MongoDB", "Git", "GitHub Actions"],
+  "projects": [
+    { "name": "code-archeology", "url": "https://github.com/ShaikMuktharBasha/code-archeology", "description": "Map a repository into interactive architecture graphs and grounded AI explanations.", "language": "TypeScript", "tags": ["React Flow", "AST", "AI"] },
+    { "name": "cicd_weatherApp", "url": "https://github.com/ShaikMuktharBasha/cicd_weatherApp", "description": "Track weather systems with live Doppler radar, global maps and hourly forecasts.", "language": "JavaScript", "tags": ["Spring Boot", "React", "CI/CD"] },
+    { "name": "realtime-poll-backend", "url": "https://github.com/ShaikMuktharBasha/realtime-poll-backend", "description": "Broadcast vote counts to everyone in a shared poll as each new ballot arrives.", "language": "JavaScript", "tags": ["WebSockets", "REST API"] },
+    { "name": "RAG_CHATBOT_CC_EXP1", "url": "https://github.com/ShaikMuktharBasha/RAG_CHATBOT_CC_EXP1", "description": "Answer questions about employee handbooks using retrieval over uploaded PDFs.", "language": "Python", "tags": ["LangChain", "FAISS", "Streamlit"] }
+  ],
+  "links": [
+    { "name": "Instagram", "url": null },
+    { "name": "GitHub", "url": "https://github.com/ShaikMuktharBasha" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/shaik-mukthar-basha-581847325/" },
+    { "name": "Email", "url": "mailto:2300032055cseh1@gmail.com" }
+  ]
+}
