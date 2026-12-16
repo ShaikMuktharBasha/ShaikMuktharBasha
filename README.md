@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 395, PRs 2, Issues 1, Stars 0, Repos 51"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 396, PRs 2, Issues 1, Stars 0, Repos 51"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language share, JavaScript 43%, TypeScript 25%, Python 16%, CSS 10%, HTML 4%, Other 2%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 516 2025-12-17 — 2026-12-16, Current streak 1d 2026-12-16, Longest streak 4d 2026-05-29 — 2026-06-01"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 517 2025-12-17 — 2026-12-16, Current streak 1d 2026-12-16, Longest streak 4d 2026-05-29 — 2026-06-01"></picture>
 </p>
 
 <p align="center">
