@@ -1,3 +1,4 @@
+import { swimmingKoi } from './koi.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { themes, canvas, rect, motion, group, logo, esc, portrait, pixelName } from './svg.mjs';
@@ -90,9 +91,11 @@ for (const [mode,p] of Object.entries(themes)) {
   b=head('Contribution calendar',sampleNote || data.asOf)+rule(32,70,1216);
   const first=new Date(data.days[0].date+'T00:00:00Z').getUTCDay();
   const levels=['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE'];
+  const emptyDays=new Set();
   let lastMonth='';
   data.days.forEach((day,i)=>{
     const col=Math.floor((first+i)/7),x=75+col*15.9,y=121+(first+i)%7*18;
+    if(day.contributionCount===0) emptyDays.add([col,(first+i)%7].join(','));
     const month=day.date.slice(0,7);
     if(month!==lastMonth && (i===0 || col>2) && i<data.days.length-12) {
       b+=t(x,102,new Date(day.date+'T00:00:00Z').toLocaleString('en',{month:'short',timeZone:'UTC'}),14,p.muted);
@@ -102,6 +105,7 @@ for (const [mode,p] of Object.entries(themes)) {
     const j=longest.indexOf(day.date);
     if(j>=0) b+=rect(x,y,13,13,p.q[4],2,`stroke="${p.ink}" stroke-width="1" `+motion(1200+j*1200/longest.length,'lit'));
   });
+  b+=swimmingKoi(emptyDays,mode==='dark');
   for(const [i,d] of ['Mon','Wed','Fri'].entries()) b+=t(29,151+i*36,d,14,p.muted);
   b+=t(32,291,'Less',15,p.muted)+p.q.map((color,i)=>rect(84+i*20,278,15,15,color,2)).join('')+t(194,291,'More',15,p.muted)+t(917,291,'Outlined squares · longest streak',15,p.muted,'text-anchor="end"')+rect(946,88,1,212,p.border);
   const range = dates => dates.length ? dates[0]+(dates.length>1?' — '+dates.at(-1):'') : 'No active days';

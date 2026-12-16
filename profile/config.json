@@ -13,14 +13,12 @@
   ],
   "stack": ["Java", "Spring Boot", "React", "TypeScript", "Python", "Node.js", "PostgreSQL", "Docker", "JavaScript", "Redux", "Tailwind CSS", "Express", "MySQL", "MongoDB", "Git", "GitHub Actions"],
   "projects": [
-    { "name": "code-archeology", "url": "https://github.com/ShaikMuktharBasha/code-archeology", "description": "Map a repository into interactive architecture graphs and grounded AI explanations.", "language": "TypeScript", "tags": ["React Flow", "AST", "AI"] },
+    { "name": "MailPilot", "url": "https://github.com/ShaikMuktharBasha/MAIL-PILOT", "description": "Track job applications, review recruiter outreach, and approve email follow-ups.", "language": "Python", "tags": ["Next.js", "FastAPI", "Celery"] },
     { "name": "cicd_weatherApp", "url": "https://github.com/ShaikMuktharBasha/cicd_weatherApp", "description": "Track weather systems with live Doppler radar, global maps and hourly forecasts.", "language": "JavaScript", "tags": ["Spring Boot", "React", "CI/CD"] },
-    { "name": "realtime-poll-backend", "url": "https://github.com/ShaikMuktharBasha/realtime-poll-backend", "description": "Broadcast vote counts to everyone in a shared poll as each new ballot arrives.", "language": "JavaScript", "tags": ["WebSockets", "REST API"] },
+    { "name": "code-archeology", "url": "https://github.com/ShaikMuktharBasha/code-archeology", "description": "Map a repository into interactive architecture graphs and grounded AI explanations.", "language": "TypeScript", "tags": ["React Flow", "AST", "AI"] },
     { "name": "RAG_CHATBOT_CC_EXP1", "url": "https://github.com/ShaikMuktharBasha/RAG_CHATBOT_CC_EXP1", "description": "Answer questions about employee handbooks using retrieval over uploaded PDFs.", "language": "Python", "tags": ["LangChain", "FAISS", "Streamlit"] }
   ],
   "links": [
-    { "name": "Instagram", "url": null },
-    { "name": "GitHub", "url": "https://github.com/ShaikMuktharBasha" },
     { "name": "LinkedIn", "url": "https://www.linkedin.com/in/shaik-mukthar-basha-581847325/" },
     { "name": "Email", "url": "mailto:2300032055cseh1@gmail.com" }
   ]
