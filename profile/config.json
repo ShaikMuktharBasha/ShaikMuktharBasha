@@ -4,7 +4,7 @@
   "fullName": "Mukthar Basha Shaik",
   "role": "Full Stack Software Engineer",
   "location": "India",
-  "photo": { "file": "avatar.jpg", "crop": { "left": 148, "top": 167, "width": 128, "height": 128 } },
+  "photo": { "file": "avatar.jpg", "crop": { "left": 78, "top": 5, "width": 314, "height": 314 } },
   "about": [
     { "date": "2026-12-16", "message": "build: render my profile in squares" },
     { "date": "2026-12-10", "message": "work: update the employee handbook RAG project" },
