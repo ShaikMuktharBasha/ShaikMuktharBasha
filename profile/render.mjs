@@ -136,10 +136,6 @@ for (const [mode,p] of Object.entries(themes)) {
     b=group(logo(link.name,24,27,30,link.url?p.q[4]:p.muted)+t(72,50,link.name,24,link.url?p.ink:p.muted)+(link.url?t(265,49,'↗',23,p.muted):''),i*100,'flip');
     await card('link-'+(i+1),300,84,link.name+(link.url?'':' (profile URL pending)'),b,8,23,link.url);
   }
-  b=t(32,66,'$ git push origin main',27);
-  for(let i=0;i<27;i++) b+=rect(434+i*17,49,13,13,p.q[1+Math.floor(i/9)],2,motion(i*65));
-  b+=group(t(1248,64,'Everything up-to-date',22,p.muted,'text-anchor="end"'),1900,'lit');
-  await card('footer',1280,111,'git push origin main · Everything up-to-date',b,9);
 }
 function picture({id,width,alt,url}) {
   const path='profile/cards/'+id;

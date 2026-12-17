@@ -37,7 +37,3 @@
 <a href="https://www.linkedin.com/in/shaik-mukthar-basha-581847325/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="LinkedIn"></picture></a>
 <a href="mailto:2300032055cseh1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="Email"></picture></a>
 </p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main · Everything up-to-date"></picture>
-</p>
