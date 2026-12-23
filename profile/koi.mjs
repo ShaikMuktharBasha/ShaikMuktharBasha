@@ -131,19 +131,20 @@ function choreography(empty) {
 
 // Each character is one coloured scale-sized pixel. The tail and near fin
 // occupy separate layers so their stroke can move independently of the body.
-function sprite(rows, palette) {
+function sprite(rows, palette, xOffset=0) {
   return rows.map((row,y)=>[...row].map((ch,x)=>palette[ch]
-    ? `<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${palette[ch]}"/>`
+    ? `<rect x="${x+xOffset}" y="${y}" width="1.05" height="1.05" fill="${palette[ch]}"/>`
     : '').join('')).join('');
 }
 export function swimmingKoi(empty, dark) {
   if(!empty.size) return '';
   const {frames,length}=choreography(empty);
-  const colors={K:dark?'#FFF4CE':'#311720', W:'#FFF7DB', C:'#FF632E', R:'#B12C17', G:'#DEA377', E:'#1F1013'};
-  const bubbleColor=dark?'#93C5FD':'#38BDF8';
-  const rippleColor=dark?'#FCA5A5':'#E1141A';
+  const colors={K:dark?'#FFF4CE':'#311720', W:'#FFF7DB', C:'#FF632E', R:'#B12C17', G:'#DEA377', E:'#1F1013', S:'#FFE8B3', D:dark?'#FFF4CE':'#4A2229'};
+  const waterTint=dark?'#C9ABA6':'#9C7A75';
+  const bubbleStroke=dark?'#DBEAFE':'#7DD3FC';
+  const shadowFill=dark?'#000000':'#3B1D1A';
   const tail=sprite(['KK.....','KCK....','.KCK...','..KCCKK','...KRKK','..KCCKK','.KCK...','KCK....','KK.....'],colors);
-  const body=sprite([
+  const bodyRows=[
     '........KKKK.........',
     '......KKCCCCK........',
     '....KKWWWCCCKKK......',
@@ -155,22 +156,31 @@ export function swimmingKoi(empty, dark) {
     '..KKGGWWCCWWWWGGGKK..',
     '....KKGGGGGGGGGKK....',
     '......KKKKKKKKK......'
-  ],colors);
-  const fin=sprite(['.KKKK','KCGK.','KCK..','KK...'],colors);
-  const wake=
-    `<rect x="-2" y="4" width="1.8" height="1.8" rx=".6" fill="${bubbleColor}" class="koi-bubble"/>`+
-    `<rect x="-4" y="7" width="1.5" height="1.5" rx=".5" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:-.22s"/>`+
-    `<rect x="-6" y="3" width="1.4" height="1.4" rx=".5" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:-.44s"/>`+
-    `<rect x="-8" y="6" width="1.2" height="1.2" rx=".5" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:-.66s"/>`+
-    `<rect x="-10" y="4" width="1.1" height="1.1" rx=".4" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:-.88s"/>`+
-    `<rect x="2" y="-1" width="22" height="14" rx="7" fill="none" stroke="${rippleColor}" stroke-width=".45" class="koi-ripple"/>`+
-    `<rect x="2" y="-1" width="22" height="14" rx="7" fill="none" stroke="${rippleColor}" stroke-width=".45" class="koi-ripple" style="animation-delay:-.7s"/>`;
-  const shimmer=
-    `<rect x="14" y="3" width="1.1" height="1.1" fill="#FFFFFF" class="koi-shimmer"/>`+
-    `<rect x="18" y="5" width="1.1" height="1.1" fill="#FFFFFF" class="koi-shimmer" style="animation-delay:-.6s"/>`+
-    `<rect x="12" y="6" width="1.1" height="1.1" fill="#FFFFFF" class="koi-shimmer" style="animation-delay:-1.2s"/>`+
-    `<rect x="22" y="5" width="1" height="2" fill="${colors.W}" class="koi-eye"/>`;
-  const fish=`<g transform="translate(-14 -7)">${wake}<g transform="translate(0 3)"><g class="koi-tail">${tail}</g></g><g transform="translate(6 0)">${body}${shimmer}</g><g transform="translate(16 9)"><g class="koi-fin">${fin}</g></g></g>`;
+  ];
+  // Split into overlapping rear (cols 0..9) and front/head (cols 8..20) for organic S-wave flexion.
+  const rearBody=sprite(bodyRows.map(r=>r.slice(0,10)),colors,0);
+  const frontBody=sprite(bodyRows.map(r=>r.slice(8)),colors,8);
+  const finR=sprite(['.KKKK','KCGK.','KCK..','KK...'],colors);
+  const finL=sprite(['KK...','KCK..','KCGK.','.KKKK'],colors);
+  const dorsal=sprite(['..CCCCCC..','.CWWWWWCC.'],{W:colors.W,C:colors.C});
+  const whiskers=`<path d="M20.6 5.2 Q22.0 4.0 22.7 4.6 M20.6 7.0 Q22.0 8.2 22.7 7.6" fill="none" stroke="${colors.K}" stroke-width=".42" stroke-linecap="round"/>`;
+  const eyeGlint=`<circle cx="17.8" cy="5.35" r=".32" fill="#FFFFFF" opacity=".92"/><circle cx="17.8" cy="6.35" r=".32" fill="#FFFFFF" opacity=".92"/>`;
+  const sheen=`<ellipse cx="14.5" cy="4.6" rx="4.2" ry="1.0" fill="#FFFFFF" class="koi-sheen"/>`;
+  const shadow=`<ellipse cx="14.5" cy="8.2" rx="10.5" ry="4.2" fill="${shadowFill}" class="koi-shadow"/>`;
+  const ripples=
+    `<ellipse cx="17" cy="5.5" rx="9" ry="4.6" fill="none" stroke="${waterTint}" stroke-width=".4" class="koi-ripple"/>`+
+    `<ellipse cx="17" cy="5.5" rx="9" ry="4.6" fill="none" stroke="${waterTint}" stroke-width=".4" class="koi-ripple" style="animation-delay:-.9s"/>`;
+  const bubbles=
+    `<circle cx="-1" cy="4.8" r=".75" fill="#FFFFFF" fill-opacity=".25" stroke="${bubbleStroke}" stroke-width=".35" class="koi-bubble"/>`+
+    `<circle cx="-3.5" cy="6.4" r=".6" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".32" class="koi-bubble" style="animation-delay:-.4s"/>`+
+    `<circle cx="-5.5" cy="4.2" r=".55" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".3" class="koi-bubble" style="animation-delay:-.8s"/>`+
+    `<circle cx="-7.5" cy="5.9" r=".48" fill="#FFFFFF" fill-opacity=".18" stroke="${bubbleStroke}" stroke-width=".28" class="koi-bubble" style="animation-delay:-1.2s"/>`;
+  const fish=
+    `<g transform="translate(-14 -7)">`+
+      ripples+shadow+bubbles+
+      `<g class="koi-rear"><g transform="translate(0 3)"><g class="koi-tail">${tail}</g></g><g transform="translate(6 0)">${rearBody}</g></g>`+
+      `<g class="koi-head"><g transform="translate(16 -2)"><g class="koi-fin-l">${finL}</g></g><g transform="translate(16 9)"><g class="koi-fin-r">${finR}</g></g><g transform="translate(6 0)">${frontBody}${whiskers}${eyeGlint}${sheen}</g><g transform="translate(11 4.5)" opacity=".78"><g class="koi-dorsal">${dorsal}</g></g></g>`+
+    `</g>`;
   const first=frames[0];
   const transform=f=>`translate(${f.p[0].toFixed(3)}px,${f.p[1].toFixed(3)}px) rotate(${f.angle.toFixed(3)}deg) scale(${f.size.toFixed(4)})`;
   let elapsed=0;
@@ -184,21 +194,29 @@ export function swimmingKoi(empty, dark) {
   const last=frames.at(-1);
   const endAngle=last.angle+(((first.angle-last.angle+180)%360+360)%360-180);
   const keys=length?lap.map(({f,time})=>`${(100*time/elapsed).toFixed(5)}%{transform:${transform(f)}}`).join(''):'';
-  return `<style>.koi-swim{transform:${transform(first)}}
+  return `<style>.koi-swim{transform:${transform(first)}}.koi-sheen{opacity:.12}.koi-shadow{opacity:${dark?.3:.16}}
 @media(prefers-reduced-motion:no-preference){
 ${length?`.koi-swim{animation:koi-swim ${elapsed.toFixed(2)}s linear infinite}
 @keyframes koi-swim{${keys}100%{transform:${transform({...first,angle:endAngle})}}}`:''}
-.koi-tail{transform-origin:7px 4.5px;animation:koi-beat .55s ease-in-out infinite}
-.koi-fin{transform-origin:4px 0;animation:koi-paddle .55s ease-in-out infinite}
-.koi-bubble{animation:koi-bubble 1.1s ease-out infinite}
-.koi-ripple{transform-origin:13px 6px;animation:koi-ripple 1.4s ease-out infinite}
-.koi-shimmer{opacity:0;animation:koi-shimmer 1.8s ease-in-out infinite}
-.koi-eye{opacity:0;transform-origin:22.5px 6px;animation:koi-eye 4.2s ease-in-out infinite}
-@keyframes koi-beat{0%,100%{transform:scaleX(.74) skewY(-13deg)}50%{transform:scaleX(.95) skewY(13deg)}}
-@keyframes koi-paddle{0%,100%{transform:rotate(-16deg) scaleY(.74)}50%{transform:rotate(12deg) scaleY(1)}}
-@keyframes koi-bubble{0%{opacity:.85;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(-10px,-3px) scale(.3)}}
-@keyframes koi-ripple{0%{opacity:.42;transform:scale(.78)}100%{opacity:0;transform:scale(1.42)}}
-@keyframes koi-shimmer{0%,55%,100%{opacity:0}25%{opacity:.7}}
-@keyframes koi-eye{0%,90%,100%{opacity:0}93%,96%{opacity:.95}}
+.koi-head{transform-origin:19px 5.5px;animation:koi-yaw .9s ease-in-out infinite}
+.koi-rear{transform-origin:15px 5.5px;animation:koi-flex .9s ease-in-out infinite;animation-delay:-.12s}
+.koi-tail{transform-origin:7px 4.5px;animation:koi-beat .9s ease-in-out infinite;animation-delay:-.28s}
+.koi-dorsal{transform-origin:5px 1.5px;animation:koi-dorsal .9s ease-in-out infinite;animation-delay:-.18s}
+.koi-fin-l{transform-origin:3px 3px;animation:koi-paddle-l .9s ease-in-out infinite}
+.koi-fin-r{transform-origin:4px 0;animation:koi-paddle-r .9s ease-in-out infinite;animation-delay:-.45s}
+.koi-bubble{animation:koi-bubble 1.6s ease-out infinite}
+.koi-ripple{transform-origin:17px 5.5px;animation:koi-ripple 1.8s ease-out infinite}
+.koi-sheen{animation:koi-sheen 2.4s ease-in-out infinite}
+.koi-shadow{animation:koi-shadow .9s ease-in-out infinite}
+@keyframes koi-yaw{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+@keyframes koi-flex{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}}
+@keyframes koi-beat{0%,100%{transform:scaleX(.78) skewY(-14deg)}50%{transform:scaleX(.96) skewY(14deg)}}
+@keyframes koi-dorsal{0%,100%{transform:skewY(-6deg) scaleY(.92)}50%{transform:skewY(6deg) scaleY(1)}}
+@keyframes koi-paddle-l{0%,100%{transform:rotate(14deg) scaleY(.76)}50%{transform:rotate(-10deg) scaleY(1)}}
+@keyframes koi-paddle-r{0%,100%{transform:rotate(-14deg) scaleY(.76)}50%{transform:rotate(10deg) scaleY(1)}}
+@keyframes koi-bubble{0%{opacity:.75;transform:translate(0,0) scale(.85)}50%{opacity:.45;transform:translate(-5px,-1.8px) scale(1)}100%{opacity:0;transform:translate(-11px,-.6px) scale(.4)}}
+@keyframes koi-ripple{0%{opacity:.3;transform:scale(.75)}100%{opacity:0;transform:scale(1.48)}}
+@keyframes koi-sheen{0%,100%{opacity:.08;transform:translateX(-.8px)}50%{opacity:.26;transform:translateX(.8px)}}
+@keyframes koi-shadow{0%,100%{transform:translate(1px,1.8px) scale(1)}50%{transform:translate(1.4px,2.2px) scale(.96)}}
 }</style><g transform="translate(75 121)"><g class="koi-swim">${fish}</g></g>`;
 }
