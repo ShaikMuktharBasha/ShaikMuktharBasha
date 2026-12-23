@@ -5,12 +5,23 @@
   "role": "Full Stack Software Engineer",
   "location": "India",
   "photo": { "file": "avatar.jpg", "crop": { "left": 62, "top": 4, "width": 336, "height": 336 } },
-  "about": [
-    { "date": "2026-12-16", "message": "build: render my profile in squares" },
-    { "date": "2026-12-10", "message": "work: update the employee handbook RAG project" },
-    { "date": "2026-11-24", "message": "feat: start mapping repositories with Code Archaeologist" },
-    { "date": "2025-02-10", "message": "init: join GitHub" }
-  ],
+  "about": {
+    "summary": "Computer Science student and full-stack developer building resilient backends, intuitive React interfaces, and applied AI systems.",
+    "focus": [
+      { "label": "Full-Stack", "detail": "React, TypeScript, Spring Boot & Node.js" },
+      { "label": "Applied AI", "detail": "RAG pipelines, FAISS & LLM tooling" },
+      { "label": "DevOps", "detail": "Docker containers & CI/CD automation" }
+    ]
+  },
+  "education": {
+    "institution": "KL University",
+    "fullInstitution": "Koneru Lakshmaiah Education Foundation",
+    "degree": "B.Tech in Computer Science & Engineering",
+    "period": "2022 — 2026",
+    "location": "Vijayawada, India",
+    "cgpa": "8.9 / 10.0",
+    "coursework": ["DSA", "System Design", "Full-Stack", "Machine Learning"]
+  },
   "stack": ["Java", "Spring Boot", "React", "TypeScript", "Python", "Node.js", "PostgreSQL", "Docker", "JavaScript", "Redux", "Tailwind CSS", "Express", "MySQL", "MongoDB", "Git", "GitHub Actions"],
   "projects": [
     { "name": "MailPilot", "url": "https://github.com/ShaikMuktharBasha/MAIL-PILOT", "description": "Track job applications, review recruiter outreach, and approve email follow-ups.", "language": "Python", "tags": ["Next.js", "FastAPI", "Celery"] },

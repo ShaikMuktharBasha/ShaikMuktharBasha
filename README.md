@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Commit log. 2026-12-16 build: render my profile in squares. 2026-12-10 work: update the employee handbook RAG project. 2026-11-24 feat: start mapping repositories with Code Archaeologist. 2025-02-10 init: join GitHub"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me. Computer Science student and full-stack developer building resilient backends, intuitive React interfaces, and applied AI systems. Education. B.Tech in Computer Science &amp; Engineering, KL University (2022 — 2026), CGPA 8.9 / 10.0."></picture>
 </p>
 
 <p align="center">

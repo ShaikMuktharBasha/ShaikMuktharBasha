@@ -1,6 +1,5 @@
 import { swimmingKoi } from './koi.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import { themes, canvas, rect, motion, group, logo, esc, portrait, pixelName } from './svg.mjs';
 import { sample, percentages, streaks } from './activity.mjs';
 
@@ -44,16 +43,38 @@ for (const [mode,p] of Object.entries(themes)) {
     +rect(406,370,9,9,p.q[3],1)+t(427,380,config.location,20,p.muted);
   await card('header',1280,420,config.fullName+' · '+config.role+' · '+config.location,b,0);
 
-  const commits=[...config.about].sort((a,b)=>b.date.localeCompare(a.date));
-  b=head('Commit log','git log --graph')+rule(32,69,1216);
-  b+=rect(50,102,3,Math.max(0,(commits.length-1)*51),p.q[2],0,motion(0,'line'));
-  commits.forEach(({date,message},i)=>{
-    const y=110+i*51;
-    const hash=createHash('sha256').update(message).digest('hex').slice(0,7);
-    b+=group(rect(45,y-11,14,14,i?p.q[2]:p.q[4],2)+t(80,y,hash,19,p.q[4])+t(195,y,message,20,p.ink,'textLength="'+Math.min(message.length*12,740)+'" lengthAdjust="spacingAndGlyphs"')+
-      (i===0?t(945,y,'(HEAD -> main)',16,p.q[4]):'')+t(1247,y,date,18,p.muted,'text-anchor="end"'),i*240);
+  const { summary, focus } = config.about;
+  const edu = config.education;
+  b=head('About me','',630)+rule(32,69,578);
+  descriptionLines(summary,48).forEach((line,i)=>b+=t(32,104+i*28,line,19));
+  focus.forEach(({label,detail},i)=>{
+    const y=206+i*38;
+    b+=group(rect(32,y-12,12,12,p.q[4-Math.min(i,2)],2)+t(56,y,label,17,p.q[4])+t(182,y,detail,17,p.muted),i*180);
   });
-  await card('about',1280,101+commits.length*51,'Commit log. '+commits.map(e=>e.date+' '+e.message).join('. '),b,1);
+  b+=rect(640,32,1,266,p.border);
+  b+=rect(670,35,10,10,p.q[3],1)+t(695,49,'Education',27)+t(1248,46,edu.period,16,p.muted,'text-anchor="end"')+rule(670,69,578);
+  const cgpaText='CGPA '+edu.cgpa;
+  const cgpaW=cgpaText.length*9+24;
+  b+=group(
+    t(670,110,edu.institution,24)+
+    rect(1248-cgpaW,85,cgpaW,34,p.q[0],6)+t(1248-cgpaW/2,108,cgpaText,15,p.q[4],'text-anchor="middle"')+
+    t(670,138,edu.fullInstitution,15,p.muted),
+    120
+  );
+  b+=group(
+    t(670,178,edu.degree,19)+
+    rect(670,197,9,9,p.q[3],1)+t(690,207,edu.location,16,p.muted),
+    260
+  );
+  b+=rule(670,236,578);
+  let tagX=670;
+  edu.coursework.forEach((course,i)=>{
+    const w=course.length*9+22;
+    b+=group(rect(tagX,254,w,34,p.q[0],5)+t(tagX+w/2,277,course,15,p.muted,'text-anchor="middle"'),380+i*120);
+    tagX+=w+10;
+  });
+  const aboutAlt='About me. '+summary+' Education. '+edu.degree+', '+edu.institution+' ('+edu.period+'), CGPA '+edu.cgpa+'.';
+  await card('about',1280,326,aboutAlt,b,1);
 
   b=head('Technology stack');
   config.stack.slice(0,16).forEach((name,i)=>{
