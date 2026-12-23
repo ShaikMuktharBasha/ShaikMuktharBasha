@@ -140,8 +140,11 @@ export function swimmingKoi(empty, dark) {
   if(!empty.size) return '';
   const {frames,length}=choreography(empty);
   const colors={K:dark?'#FFF4CE':'#311720', W:'#FFF7DB', C:'#FF632E', R:'#B12C17', G:'#DEA377', E:'#1F1013'};
-  const tail=sprite(['KK.....','KCK....','.KCK...','..KCCKK','...KRKK','..KCCKK','.KCK...','KCK....','KK.....'],colors);
-  const body=sprite([
+  const goldColors={K:dark?'#FFF4CE':'#311720', W:'#FFF7DB', C:'#F59E0B', R:'#D97706', G:'#FDE68A', E:'#1F1013'};
+  const bubbleColor=dark?'#93C5FD':'#38BDF8';
+  const rippleColor=dark?'#FCA5A5':'#E1141A';
+  const tailRows=['KK.....','KCK....','.KCK...','..KCCKK','...KRKK','..KCCKK','.KCK...','KCK....','KK.....'];
+  const bodyRows=[
     '........KKKK.........',
     '......KKCCCCK........',
     '....KKWWWCCCKKK......',
@@ -153,29 +156,53 @@ export function swimmingKoi(empty, dark) {
     '..KKGGWWCCWWWWGGGKK..',
     '....KKGGGGGGGGGKK....',
     '......KKKKKKKKK......'
-  ],colors);
-  const fin=sprite(['.KKKK','KCGK.','KCK..','KK...'],colors);
-  const fish=`<g transform="translate(-14 -7)"><g transform="translate(0 3)"><g class="koi-tail">${tail}</g></g><g transform="translate(6 0)">${body}</g><g transform="translate(16 9)"><g class="koi-fin">${fin}</g></g></g>`;
+  ];
+  const finRows=['.KKKK','KCGK.','KCK..','KK...'];
+  const makeFish=(pal,phase=0)=>{
+    const tail=sprite(tailRows,pal);
+    const body=sprite(bodyRows,pal);
+    const fin=sprite(finRows,pal);
+    const wake=
+      `<rect x="-2" y="4" width="2" height="2" rx=".5" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:${phase}s"/>`+
+      `<rect x="-5" y="7" width="1.6" height="1.6" rx=".5" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:${(phase-.28).toFixed(2)}s"/>`+
+      `<rect x="-8" y="3" width="1.4" height="1.4" rx=".5" fill="${bubbleColor}" class="koi-bubble" style="animation-delay:${(phase-.56).toFixed(2)}s"/>`+
+      `<rect x="2" y="-1" width="22" height="14" rx="7" fill="none" stroke="${rippleColor}" stroke-width=".6" class="koi-ripple" style="animation-delay:${phase}s"/>`+
+      `<rect x="2" y="-1" width="22" height="14" rx="7" fill="none" stroke="${rippleColor}" stroke-width=".6" class="koi-ripple" style="animation-delay:${(phase-.55).toFixed(2)}s"/>`;
+    return `<g transform="translate(-14 -7)">${wake}<g class="koi-body"><g transform="translate(0 3)"><g class="koi-tail">${tail}</g></g><g transform="translate(6 0)">${body}</g><g transform="translate(16 9)"><g class="koi-fin">${fin}</g></g></g></g>`;
+  };
+  const fish=makeFish(colors,0);
+  const companion=makeFish(goldColors,-.21);
   const first=frames[0];
-  const transform=f=>`translate(${f.p[0].toFixed(3)}px,${f.p[1].toFixed(3)}px) rotate(${f.angle.toFixed(3)}deg) scale(${f.size.toFixed(4)})`;
+  const midFrame=frames[Math.floor(frames.length/2)] ?? first;
+  const transform=(f,scaleMult=1)=>`translate(${f.p[0].toFixed(3)}px,${f.p[1].toFixed(3)}px) rotate(${f.angle.toFixed(3)}deg) scale(${(f.size*scaleMult).toFixed(4)})`;
   let elapsed=0;
   const lap=frames.map((f,i)=>{
     const time=elapsed,next=frames[(i+1)%frames.length];
     const bend=Math.abs(((next.angle-f.angle+180)%360+360)%360-180);
-    // Cruise on the straights and take a little longer to steer around bends.
-    elapsed+=(dist(f.p,next.p)/29+bend/130)/1.15;
+    // Cruise briskly (5x faster) on the straights and lean through bends.
+    elapsed+=(dist(f.p,next.p)/29+bend/130)/(1.15*5);
     return {f,time};
   });
   const last=frames.at(-1);
   const endAngle=last.angle+(((first.angle-last.angle+180)%360+360)%360-180);
   const keys=length?lap.map(({f,time})=>`${(100*time/elapsed).toFixed(5)}%{transform:${transform(f)}}`).join(''):'';
-  return `<style>.koi-swim{transform:${transform(first)}}
+  const companionKeys=length?lap.map(({f,time})=>`${(100*time/elapsed).toFixed(5)}%{transform:${transform(f,.74)}}`).join(''):'';
+  const halfLap=(-elapsed/2).toFixed(2);
+  return `<style>.koi-swim{transform:${transform(first)}}.koi-swim-companion{transform:${transform(midFrame,.74)}}
 @media(prefers-reduced-motion:no-preference){
 ${length?`.koi-swim{animation:koi-swim ${elapsed.toFixed(2)}s linear infinite}
-@keyframes koi-swim{${keys}100%{transform:${transform({...first,angle:endAngle})}}}`:''}
-.koi-tail{transform-origin:7px 4.5px;animation:koi-beat 1.65s ease-in-out infinite}
-.koi-fin{transform-origin:4px 0;animation:koi-paddle 1.65s ease-in-out infinite}
-@keyframes koi-beat{0%,60%,100%{transform:none}18%{transform:scaleX(.76) skewY(-9deg)}38%{transform:scaleX(.94) skewY(9deg)}}
-@keyframes koi-paddle{0%,66%,100%{transform:none}24%{transform:rotate(-12deg) scaleY(.75)}46%{transform:rotate(9deg)}}
-}</style><g transform="translate(75 121)"><g class="koi-swim">${fish}</g></g>`;
+.koi-swim-companion{animation:koi-swim-companion ${elapsed.toFixed(2)}s linear infinite;animation-delay:${halfLap}s}
+@keyframes koi-swim{${keys}100%{transform:${transform({...first,angle:endAngle})}}}
+@keyframes koi-swim-companion{${companionKeys}100%{transform:${transform({...first,angle:endAngle},.74)}}}`:''}
+.koi-body{transform-origin:14px 5.5px;animation:koi-glide .42s ease-in-out infinite}
+.koi-tail{transform-origin:7px 4.5px;animation:koi-beat .42s ease-in-out infinite}
+.koi-fin{transform-origin:4px 0;animation:koi-paddle .42s ease-in-out infinite}
+.koi-bubble{animation:koi-bubble .84s ease-out infinite}
+.koi-ripple{transform-origin:13px 6px;animation:koi-ripple 1.1s ease-out infinite}
+@keyframes koi-glide{0%,100%{transform:translateY(-.45px) skewY(-2.8deg)}50%{transform:translateY(.45px) skewY(2.8deg)}}
+@keyframes koi-beat{0%,100%{transform:scaleX(.72) skewY(-15deg)}50%{transform:scaleX(.95) skewY(15deg)}}
+@keyframes koi-paddle{0%,100%{transform:rotate(-20deg) scaleY(.72)}50%{transform:rotate(14deg) scaleY(1)}}
+@keyframes koi-bubble{0%{opacity:.85;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(-10px,-4px) scale(.35)}}
+@keyframes koi-ripple{0%{opacity:.45;transform:scale(.75)}100%{opacity:0;transform:scale(1.45)}}
+}</style><g transform="translate(75 121)"><g class="koi-swim">${fish}</g><g class="koi-swim-companion">${companion}</g></g>`;
 }
