@@ -19,7 +19,7 @@
     "degree": "B.Tech in Computer Science & Engineering",
     "period": "2022 — 2026",
     "location": "Vijayawada, India",
-    "cgpa": "8.9 / 10.0",
+    "cgpa": "9.04 / 10.0",
     "coursework": ["DSA", "System Design", "Full-Stack", "Machine Learning"]
   },
   "stack": ["Java", "Spring Boot", "React", "TypeScript", "Python", "Node.js", "PostgreSQL", "Docker", "JavaScript", "Redux", "Tailwind CSS", "Express", "MySQL", "MongoDB", "Git", "GitHub Actions"],
