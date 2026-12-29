@@ -78,7 +78,13 @@ function roundLap(route) {
 }
 
 function choreography(empty) {
-  const curve=roundLap(itinerary(empty));
+  const rawCurve=roundLap(itinerary(empty));
+  // Start the lap heading rightward into the calendar rather than mid-U-turn.
+  const startIdx=Math.max(0,rawCurve.findIndex((p,i)=>{
+    const prev=rawCurve[(i+rawCurve.length-1)%rawCurve.length],next=rawCurve[(i+1)%rawCurve.length];
+    return next[0]>p[0] && Math.abs(Math.atan2(next[1]-prev[1],next[0]-prev[0]))<0.18;
+  }));
+  const curve=[...rawCurve.slice(startIdx),...rawCurve.slice(0,startIdx)];
   const blocked=[];
   for(let x=-1;x<=54;x++) for(let y=-1;y<=7;y++) {
     if(!empty.has([x,y].join(','))) blocked.push([x*15.9,y*18]);
@@ -166,15 +172,15 @@ export function swimmingKoi(empty, dark) {
   const whiskers=`<path d="M20.6 5.2 Q22.0 4.0 22.7 4.6 M20.6 7.0 Q22.0 8.2 22.7 7.6" fill="none" stroke="${colors.K}" stroke-width=".42" stroke-linecap="round"/>`;
   const eyeGlint=`<circle cx="17.8" cy="5.35" r=".32" fill="#FFFFFF" opacity=".92"/><circle cx="17.8" cy="6.35" r=".32" fill="#FFFFFF" opacity=".92"/>`;
   const sheen=`<ellipse cx="14.5" cy="4.6" rx="4.2" ry="1.0" fill="#FFFFFF" class="koi-sheen"/>`;
-  const shadow=`<ellipse cx="14.5" cy="8.2" rx="10.5" ry="4.2" fill="${shadowFill}" class="koi-shadow"/>`;
+  const shadow=`<ellipse cx="14" cy="5.5" rx="10.2" ry="4.0" fill="${shadowFill}" class="koi-shadow"/>`;
   const ripples=
     `<ellipse cx="17" cy="5.5" rx="9" ry="4.6" fill="none" stroke="${waterTint}" stroke-width=".4" class="koi-ripple"/>`+
     `<ellipse cx="17" cy="5.5" rx="9" ry="4.6" fill="none" stroke="${waterTint}" stroke-width=".4" class="koi-ripple" style="animation-delay:-.9s"/>`;
   const bubbles=
     `<circle cx="-1" cy="4.8" r=".75" fill="#FFFFFF" fill-opacity=".25" stroke="${bubbleStroke}" stroke-width=".35" class="koi-bubble"/>`+
-    `<circle cx="-3.5" cy="6.4" r=".6" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".32" class="koi-bubble" style="animation-delay:-.4s"/>`+
-    `<circle cx="-5.5" cy="4.2" r=".55" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".3" class="koi-bubble" style="animation-delay:-.8s"/>`+
-    `<circle cx="-7.5" cy="5.9" r=".48" fill="#FFFFFF" fill-opacity=".18" stroke="${bubbleStroke}" stroke-width=".28" class="koi-bubble" style="animation-delay:-1.2s"/>`;
+    `<circle cx="-3.5" cy="6.2" r=".6" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".32" class="koi-bubble" style="animation-delay:-.4s"/>`+
+    `<circle cx="-5.5" cy="4.4" r=".55" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".3" class="koi-bubble" style="animation-delay:-.8s"/>`+
+    `<circle cx="-7.5" cy="5.8" r=".48" fill="#FFFFFF" fill-opacity=".18" stroke="${bubbleStroke}" stroke-width=".28" class="koi-bubble" style="animation-delay:-1.2s"/>`;
   const fish=
     `<g transform="translate(-14 -7)">`+
       ripples+shadow+bubbles+
@@ -199,24 +205,24 @@ export function swimmingKoi(empty, dark) {
 ${length?`.koi-swim{animation:koi-swim ${elapsed.toFixed(2)}s linear infinite}
 @keyframes koi-swim{${keys}100%{transform:${transform({...first,angle:endAngle})}}}`:''}
 .koi-head{transform-origin:19px 5.5px;animation:koi-yaw .9s ease-in-out infinite}
-.koi-rear{transform-origin:15px 5.5px;animation:koi-flex .9s ease-in-out infinite;animation-delay:-.12s}
-.koi-tail{transform-origin:7px 4.5px;animation:koi-beat .9s ease-in-out infinite;animation-delay:-.28s}
-.koi-dorsal{transform-origin:5px 1.5px;animation:koi-dorsal .9s ease-in-out infinite;animation-delay:-.18s}
+.koi-rear{transform-origin:15px 5.5px;animation:koi-flex .9s ease-in-out infinite;animation-delay:-.76s}
+.koi-tail{transform-origin:7px 4.5px;animation:koi-beat .9s ease-in-out infinite;animation-delay:-.62s}
+.koi-dorsal{transform-origin:5px 1.5px;animation:koi-dorsal .9s ease-in-out infinite;animation-delay:-.74s}
 .koi-fin-l{transform-origin:3px 3px;animation:koi-paddle-l .9s ease-in-out infinite}
 .koi-fin-r{transform-origin:4px 0;animation:koi-paddle-r .9s ease-in-out infinite;animation-delay:-.45s}
 .koi-bubble{animation:koi-bubble 1.6s ease-out infinite}
 .koi-ripple{transform-origin:17px 5.5px;animation:koi-ripple 1.8s ease-out infinite}
 .koi-sheen{animation:koi-sheen 2.4s ease-in-out infinite}
-.koi-shadow{animation:koi-shadow .9s ease-in-out infinite}
+.koi-shadow{transform-origin:14px 5.5px;animation:koi-shadow .9s ease-in-out infinite}
 @keyframes koi-yaw{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
-@keyframes koi-flex{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}}
+@keyframes koi-flex{0%,100%{transform:rotate(-4.2deg)}50%{transform:rotate(4.2deg)}}
 @keyframes koi-beat{0%,100%{transform:scaleX(.78) skewY(-14deg)}50%{transform:scaleX(.96) skewY(14deg)}}
 @keyframes koi-dorsal{0%,100%{transform:skewY(-6deg) scaleY(.92)}50%{transform:skewY(6deg) scaleY(1)}}
-@keyframes koi-paddle-l{0%,100%{transform:rotate(14deg) scaleY(.76)}50%{transform:rotate(-10deg) scaleY(1)}}
-@keyframes koi-paddle-r{0%,100%{transform:rotate(-14deg) scaleY(.76)}50%{transform:rotate(10deg) scaleY(1)}}
-@keyframes koi-bubble{0%{opacity:.75;transform:translate(0,0) scale(.85)}50%{opacity:.45;transform:translate(-5px,-1.8px) scale(1)}100%{opacity:0;transform:translate(-11px,-.6px) scale(.4)}}
+@keyframes koi-paddle-l{0%,100%{transform:rotate(-12deg) scaleY(.78)}50%{transform:rotate(8deg) scaleY(1)}}
+@keyframes koi-paddle-r{0%,100%{transform:rotate(12deg) scaleY(.78)}50%{transform:rotate(-8deg) scaleY(1)}}
+@keyframes koi-bubble{0%{opacity:.75;transform:translate(0,0) scale(.85)}50%{opacity:.45;transform:translate(-5px,0) scale(1)}100%{opacity:0;transform:translate(-11px,0) scale(.4)}}
 @keyframes koi-ripple{0%{opacity:.3;transform:scale(.75)}100%{opacity:0;transform:scale(1.48)}}
 @keyframes koi-sheen{0%,100%{opacity:.08;transform:translateX(-.8px)}50%{opacity:.26;transform:translateX(.8px)}}
-@keyframes koi-shadow{0%,100%{transform:translate(1px,1.8px) scale(1)}50%{transform:translate(1.4px,2.2px) scale(.96)}}
+@keyframes koi-shadow{0%,100%{transform:scale(1)}50%{transform:scale(.96)}}
 }</style><g transform="translate(75 121)"><g class="koi-swim">${fish}</g></g>`;
 }
