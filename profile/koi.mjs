@@ -146,8 +146,9 @@ export function swimmingKoi(empty, dark) {
   if(!empty.size) return '';
   const {frames,length}=choreography(empty);
   const colors={K:dark?'#FFF4CE':'#311720', W:'#FFF7DB', C:'#FF632E', R:'#B12C17', G:'#DEA377', E:'#1F1013', S:'#FFE8B3', D:dark?'#FFF4CE':'#4A2229'};
-  const waterTint=dark?'#C9ABA6':'#9C7A75';
-  const bubbleStroke=dark?'#DBEAFE':'#7DD3FC';
+  const waterTint=dark?'#7DD3FC':'#38BDF8';
+  const rippleTint=dark?'#BAE6FD':'#0EA5E9';
+  const bubbleStroke=dark?'#E0F2FE':'#38BDF8';
   const shadowFill=dark?'#000000':'#3B1D1A';
   const tail=sprite(['KK.....','KCK....','.KCK...','..KCCKK','...KRKK','..KCCKK','.KCK...','KCK....','KK.....'],colors);
   const bodyRows=[
@@ -173,19 +174,49 @@ export function swimmingKoi(empty, dark) {
   const eyeGlint=`<circle cx="17.8" cy="5.35" r=".32" fill="#FFFFFF" opacity=".92"/><circle cx="17.8" cy="6.35" r=".32" fill="#FFFFFF" opacity=".92"/>`;
   const sheen=`<ellipse cx="14.5" cy="4.6" rx="4.2" ry="1.0" fill="#FFFFFF" class="koi-sheen"/>`;
   const shadow=`<ellipse cx="14" cy="5.5" rx="10.2" ry="4.0" fill="${shadowFill}" class="koi-shadow"/>`;
+  const bowWake=
+    `<path d="M23.5 4.4 Q15 0.2 5 -1.6" fill="none" stroke="${waterTint}" stroke-width=".48" stroke-linecap="round" class="koi-wake"/>`+
+    `<path d="M23.5 6.6 Q15 10.8 5 12.6" fill="none" stroke="${waterTint}" stroke-width=".48" stroke-linecap="round" class="koi-wake"/>`+
+    `<path d="M2.5 2.4 Q-1.5 1.2 -4.2 2.2" fill="none" stroke="${rippleTint}" stroke-width=".36" stroke-linecap="round" class="koi-swirl"/>`+
+    `<path d="M2.5 8.6 Q-1.5 9.8 -4.2 8.8" fill="none" stroke="${rippleTint}" stroke-width=".36" stroke-linecap="round" class="koi-swirl" style="animation-delay:-.45s"/>`;
   const ripples=
-    `<ellipse cx="17" cy="5.5" rx="9" ry="4.6" fill="none" stroke="${waterTint}" stroke-width=".4" class="koi-ripple"/>`+
-    `<ellipse cx="17" cy="5.5" rx="9" ry="4.6" fill="none" stroke="${waterTint}" stroke-width=".4" class="koi-ripple" style="animation-delay:-.9s"/>`;
+    `<ellipse cx="17" cy="5.5" rx="9.2" ry="4.8" fill="none" stroke="${rippleTint}" stroke-width=".4" class="koi-ripple"/>`+
+    `<ellipse cx="17" cy="5.5" rx="9.2" ry="4.8" fill="none" stroke="${rippleTint}" stroke-width=".4" class="koi-ripple" style="animation-delay:-.6s"/>`+
+    `<ellipse cx="17" cy="5.5" rx="9.2" ry="4.8" fill="none" stroke="${rippleTint}" stroke-width=".4" class="koi-ripple" style="animation-delay:-1.2s"/>`;
   const bubbles=
-    `<circle cx="-1" cy="4.8" r=".75" fill="#FFFFFF" fill-opacity=".25" stroke="${bubbleStroke}" stroke-width=".35" class="koi-bubble"/>`+
-    `<circle cx="-3.5" cy="6.2" r=".6" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".32" class="koi-bubble" style="animation-delay:-.4s"/>`+
-    `<circle cx="-5.5" cy="4.4" r=".55" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".3" class="koi-bubble" style="animation-delay:-.8s"/>`+
-    `<circle cx="-7.5" cy="5.8" r=".48" fill="#FFFFFF" fill-opacity=".18" stroke="${bubbleStroke}" stroke-width=".28" class="koi-bubble" style="animation-delay:-1.2s"/>`;
+    `<circle cx="-1" cy="4.8" r=".78" fill="#FFFFFF" fill-opacity=".3" stroke="${bubbleStroke}" stroke-width=".35" class="koi-bubble"/>`+
+    `<circle cx="-3.2" cy="6.3" r=".62" fill="#FFFFFF" fill-opacity=".25" stroke="${bubbleStroke}" stroke-width=".32" class="koi-bubble" style="animation-delay:-.32s"/>`+
+    `<circle cx="-5.4" cy="4.3" r=".58" fill="#FFFFFF" fill-opacity=".22" stroke="${bubbleStroke}" stroke-width=".3" class="koi-bubble" style="animation-delay:-.64s"/>`+
+    `<circle cx="-7.2" cy="5.9" r=".5" fill="#FFFFFF" fill-opacity=".2" stroke="${bubbleStroke}" stroke-width=".28" class="koi-bubble" style="animation-delay:-.96s"/>`+
+    `<circle cx="-9" cy="4.9" r=".42" fill="#FFFFFF" fill-opacity=".18" stroke="${bubbleStroke}" stroke-width=".25" class="koi-bubble" style="animation-delay:-1.28s"/>`;
   const fish=
     `<g transform="translate(-14 -7)">`+
-      ripples+shadow+bubbles+
+      ripples+bowWake+shadow+bubbles+
       `<g class="koi-rear"><g transform="translate(0 3)"><g class="koi-tail">${tail}</g></g><g transform="translate(6 0)">${rearBody}</g></g>`+
       `<g class="koi-head"><g transform="translate(16 -2)"><g class="koi-fin-l">${finL}</g></g><g transform="translate(16 9)"><g class="koi-fin-r">${finR}</g></g><g transform="translate(6 0)">${frontBody}${whiskers}${eyeGlint}${sheen}</g><g transform="translate(11 4.5)" opacity=".78"><g class="koi-dorsal">${dorsal}</g></g></g>`+
+    `</g>`;
+  // Ambient pond water layer: gentle caustic shimmer + surface ripples + sparkles along open water.
+  const pondSpots=frames.length?[0,1,2,3,4].map(i=>frames[Math.floor((i+.35)*frames.length/5)].p):[];
+  const pondEffects=
+    `<defs>`+
+      `<clipPath id="pond-clip"><rect x="0" y="0" width="843" height="126" rx="4"/></clipPath>`+
+      `<linearGradient id="pond-caustic" x1="0%" y1="0%" x2="100%" y2="0%">`+
+        `<stop offset="0%" stop-color="${waterTint}" stop-opacity="0"/>`+
+        `<stop offset="50%" stop-color="${waterTint}" stop-opacity="${dark?.14:.16}"/>`+
+        `<stop offset="100%" stop-color="${waterTint}" stop-opacity="0"/>`+
+      `</linearGradient>`+
+    `</defs>`+
+    `<g clip-path="url(#pond-clip)">`+
+      `<rect x="-260" y="-20" width="220" height="166" fill="url(#pond-caustic)" transform="skewX(-24)" class="pond-caustic"/>`+
+      `<rect x="-260" y="-20" width="160" height="166" fill="url(#pond-caustic)" transform="skewX(-24)" class="pond-caustic" style="animation-delay:-3.8s"/>`+
+      pondSpots.map(([px,py],i)=>{
+        const x=px.toFixed(1),y=py.toFixed(1),d=(i*1.1).toFixed(1),sd=(i*.85).toFixed(2);
+        return `<g transform="translate(${x} ${y})">`+
+          `<circle cx="0" cy="0" r="3" fill="none" stroke="${rippleTint}" stroke-width=".6" class="pond-ripple" style="animation-delay:-${d}s"/>`+
+          `<circle cx="0" cy="0" r="3" fill="none" stroke="${waterTint}" stroke-width=".45" class="pond-ripple" style="animation-delay:-${(i*1.1+1.8).toFixed(1)}s"/>`+
+          `<path d="M-2.4 0 L0 -0.7 L2.4 0 L0 0.7 Z M0 -2.4 L0.7 0 L0 2.4 L-0.7 0 Z" fill="${waterTint}" class="pond-sparkle" style="animation-delay:-${sd}s"/>`+
+        `</g>`;
+      }).join('')+
     `</g>`;
   const first=frames[0];
   const transform=f=>`translate(${f.p[0].toFixed(3)}px,${f.p[1].toFixed(3)}px) rotate(${f.angle.toFixed(3)}deg) scale(${f.size.toFixed(4)})`;
@@ -200,7 +231,7 @@ export function swimmingKoi(empty, dark) {
   const last=frames.at(-1);
   const endAngle=last.angle+(((first.angle-last.angle+180)%360+360)%360-180);
   const keys=length?lap.map(({f,time})=>`${(100*time/elapsed).toFixed(5)}%{transform:${transform(f)}}`).join(''):'';
-  return `<style>.koi-swim{transform:${transform(first)}}.koi-sheen{opacity:.12}.koi-shadow{opacity:${dark?.3:.16}}
+  return `<style>.koi-swim{transform:${transform(first)}}.koi-sheen{opacity:.12}.koi-shadow{opacity:${dark?.3:.16}}.pond-ripple,.pond-sparkle,.pond-caustic{opacity:0}
 @media(prefers-reduced-motion:no-preference){
 ${length?`.koi-swim{animation:koi-swim ${elapsed.toFixed(2)}s linear infinite}
 @keyframes koi-swim{${keys}100%{transform:${transform({...first,angle:endAngle})}}}`:''}
@@ -212,17 +243,27 @@ ${length?`.koi-swim{animation:koi-swim ${elapsed.toFixed(2)}s linear infinite}
 .koi-fin-r{transform-origin:4px 0;animation:koi-paddle-r .9s ease-in-out infinite;animation-delay:-.45s}
 .koi-bubble{animation:koi-bubble 1.6s ease-out infinite}
 .koi-ripple{transform-origin:17px 5.5px;animation:koi-ripple 1.8s ease-out infinite}
+.koi-wake{animation:koi-wake 1.4s ease-in-out infinite}
+.koi-swirl{animation:koi-swirl .9s ease-out infinite}
 .koi-sheen{animation:koi-sheen 2.4s ease-in-out infinite}
 .koi-shadow{transform-origin:14px 5.5px;animation:koi-shadow .9s ease-in-out infinite}
+.pond-caustic{opacity:1;animation:pond-caustic 7.6s linear infinite}
+.pond-ripple{animation:pond-ripple 5.4s ease-out infinite}
+.pond-sparkle{animation:pond-sparkle 4.2s ease-in-out infinite}
 @keyframes koi-yaw{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
 @keyframes koi-flex{0%,100%{transform:rotate(-4.2deg)}50%{transform:rotate(4.2deg)}}
 @keyframes koi-beat{0%,100%{transform:scaleX(.78) skewY(-14deg)}50%{transform:scaleX(.96) skewY(14deg)}}
 @keyframes koi-dorsal{0%,100%{transform:skewY(-6deg) scaleY(.92)}50%{transform:skewY(6deg) scaleY(1)}}
 @keyframes koi-paddle-l{0%,100%{transform:rotate(-12deg) scaleY(.78)}50%{transform:rotate(8deg) scaleY(1)}}
 @keyframes koi-paddle-r{0%,100%{transform:rotate(12deg) scaleY(.78)}50%{transform:rotate(-8deg) scaleY(1)}}
-@keyframes koi-bubble{0%{opacity:.75;transform:translate(0,0) scale(.85)}50%{opacity:.45;transform:translate(-5px,0) scale(1)}100%{opacity:0;transform:translate(-11px,0) scale(.4)}}
-@keyframes koi-ripple{0%{opacity:.3;transform:scale(.75)}100%{opacity:0;transform:scale(1.48)}}
+@keyframes koi-bubble{0%{opacity:.78;transform:translate(0,0) scale(.85)}50%{opacity:.45;transform:translate(-5px,0) scale(1)}100%{opacity:0;transform:translate(-11px,0) scale(.4)}}
+@keyframes koi-ripple{0%{opacity:.34;transform:scale(.76)}100%{opacity:0;transform:scale(1.52)}}
+@keyframes koi-wake{0%,100%{opacity:.18;transform:scaleY(.92)}50%{opacity:.44;transform:scaleY(1.06)}}
+@keyframes koi-swirl{0%{opacity:.5;transform:translateX(0) scale(.9)}100%{opacity:0;transform:translateX(-4.5px) scale(1.15)}}
 @keyframes koi-sheen{0%,100%{opacity:.08;transform:translateX(-.8px)}50%{opacity:.26;transform:translateX(.8px)}}
 @keyframes koi-shadow{0%,100%{transform:scale(1)}50%{transform:scale(.96)}}
-}</style><g transform="translate(75 121)"><g class="koi-swim">${fish}</g></g>`;
+@keyframes pond-caustic{0%{transform:skewX(-24deg) translateX(0)}100%{transform:skewX(-24deg) translateX(1320px)}}
+@keyframes pond-ripple{0%{opacity:0;transform:scale(.3)}12%{opacity:${dark?.32:.38}}100%{opacity:0;transform:scale(3.6)}}
+@keyframes pond-sparkle{0%,60%,100%{opacity:0;transform:scale(.5) rotate(0deg)}75%{opacity:${dark?.48:.55};transform:scale(1.05) rotate(22deg)}}
+}</style><g transform="translate(75 121)">${pondEffects}<g class="koi-swim">${fish}</g></g>`;
 }
