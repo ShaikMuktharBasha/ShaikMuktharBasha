@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 453, PRs 2, Issues 1, Stars 0, Repos 54"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language share, JavaScript 39%, TypeScript 25%, Python 16%, CSS 10%, Java 6%, Other 4%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Commits 462, PRs 2, Issues 1, Stars 0, Repos 54"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Language share, JavaScript 39%, TypeScript 25%, Python 15%, CSS 10%, Java 7%, Other 4%"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 574 2025-12-30 — 2026-12-29, Current streak 2d 2026-12-28 — 2026-12-29, Longest streak 4d 2026-05-29 — 2026-06-01"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions 583 2025-12-31 — 2026-12-30, Current streak 3d 2026-12-28 — 2026-12-30, Longest streak 4d 2026-05-29 — 2026-06-01"></picture>
 </p>
 
 <p align="center">
